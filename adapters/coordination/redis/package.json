@@ -10,6 +10,6 @@
   },
   "dependencies": {
     "@blindsignal/core": "workspace:*",
-    "@redis/client": "^6.3.1"
+    "@redis/client": "^6.4.0"
   }
 }
