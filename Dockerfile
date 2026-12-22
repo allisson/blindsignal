@@ -1,7 +1,7 @@
 # The server runs its TypeScript sources through Node's type stripping, as in development
 # (ADR 0001): the workspace packages export `src/index.ts`, so there is no build step.
 # Both stages pin the base by digest; Dependabot proposes its updates (ADR 0033).
-FROM node:26.13.0-slim@sha256:e4db4c914bf8ad241bd24804fc25d272d89bad97e68cdc8a1414862790a02c39 AS deps
+FROM node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS deps
 WORKDIR /app
 # Node 26 no longer bundles corepack; install the pinned pnpm (package.json `packageManager`).
 RUN npm install --global pnpm@12.16.1
@@ -15,7 +15,7 @@ COPY adapters/coordination/memory/package.json adapters/coordination/memory/
 COPY adapters/coordination/redis/package.json adapters/coordination/redis/
 RUN pnpm install --frozen-lockfile --prod --filter '@blindsignal/server...'
 
-FROM node:26.13.0-slim@sha256:e4db4c914bf8ad241bd24804fc25d272d89bad97e68cdc8a1414862790a02c39
+FROM node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 ENV NODE_ENV=production
 # The server needs no package manager at runtime.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
